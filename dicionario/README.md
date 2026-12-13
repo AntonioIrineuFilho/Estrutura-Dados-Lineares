@@ -55,3 +55,13 @@ Em qualquer caso, essa chave deve ser alocada para o próximo índice vazio ou d
 Importante frisar: Se o fator de carga for alto e houver poucas posições vazias, a busca, inserção e remoção serão praticamente O(n).
 
 **Além disso, é importante diferenciar o vazio de disponível, pois o vazio é uma condição de parada, enquanto mesmo se a chave não estiver ali mas a flag for disponível, significa que pode estar alocada em outra posição devido colisão.**
+
+#### Hash Duplo
+
+Utiliza duas funções de dispersão.
+
+A primeira calcula o índice original, enquanto a segunda calcula a constante de salto, ou seja, o valor que será somado ao índice original em caso de colisão.
+
+A ideia é dar um salta sempre que houver colisão, ou seja, somar a constante de salto ao valor atual até achar posição livre.
+
+Para evitar que os saltos gerem índices fora do array, a soma deve ser circular, **(índice inicial + número do salto * constante do salto) % tamanho máximo do array**.
